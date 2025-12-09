@@ -51,11 +51,12 @@ A two-stage physical game on ESP32-C3: shake to charge energy, then cut wires in
 ## Code Map
 - `src/code.py` – main loop: startup animation, tutorial, difficulty select, game loop.
 - `src/game_logic_2.py` – shake levels + wire-cut stage, difficulty settings.
-- `src/accelerometer.py` – ADXL345 zero-calibration, EMA smoothing, tilt helpers.
-- `src/display.py` – OLED helpers, tutorial pages, animations, map renderer (future).
+- `src/accelerometer.py` – ADXL345 zero-calibration, EMA smoothing, tilt detection.
+- `src/display.py` – OLED text display and startup animation.
 - `src/neo.py` – NeoPixel color/effects.
 - `src/button.py`, `src/rotary_encoder.py` – debounced inputs.
-- `src/res.py` – difficulty selection UI.
+- `src/init.py` – hardware initialization and setup.
+- `src/speaker.py` – audio output control (for future sound integration).
 - `sound_resources/` – WAV assets (not yet wired to speaker).
 
 ## Build/Run (CircuitPython)
@@ -65,6 +66,6 @@ A two-stage physical game on ESP32-C3: shake to charge energy, then cut wires in
 4. Reset the board; the game starts automatically from `code.py`.
 
 ## Future Improvements
-- Wire up audio playback via `hardware.py` using the provided WAVs.
+- Wire up audio playback via `speaker.py` using the provided WAVs.
 - Add scorekeeping/highest level reached.
 - Tune energy thresholds and timing per difficulty on real hardware.
